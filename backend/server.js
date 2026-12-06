@@ -1,0 +1,53 @@
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+
+const db = require("./db");
+const booksRoutes = require("./routes/books");
+const studentsRoutes = require("./routes/students");
+const issuesRoutes = require("./routes/issues");
+const dashboardRoutes = require("./routes/dashboard");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/books", booksRoutes);
+app.use("/api/students", studentsRoutes);
+app.use("/api/issues", issuesRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.get("/", (req, res) => {
+    res.send("Library Management Backend is Running!");
+});
+
+app.get("/test-db", async (req, res) => {
+    try {
+        const [result] = await db.query("SELECT VERSION() AS version");
+
+        res.json({
+            message: "Database connected successfully!",
+            version: result[0].version
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Database connection failed"
+        });
+    }
+});
+
+const PORT = 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+});
+db.getConnection()
+    .then(connection => {
+        console.log("MySQL Database Connected Successfully!");
+        connection.release();
+    })
+    .catch(error => {
+        console.log("Database Connection Failed:", error.message);
+    });

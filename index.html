@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panuval - Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div>
+                <h2>Panuval</h2>
+                <span>Library Management System</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <ul>
+                <li><a href="#dashboard" class="active">▦ <span>Dashboard</span></a></li>
+                <li><a href="#books">📖 <span>Books</span></a></li>
+                <li><a href="#students">🎓 <span>Students</span></a></li>
+                <li><a href="#borrowed">↗ <span>Borrowed Books</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <span>📘</span>
+                <p>Manage your library smartly and efficiently.</p>
+            </div>
+            <p class="sidebar-footer">Library Admin Panel</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" type="button">
+    ☰
+</button>
+            <div>
+                <h1>Library Dashboard</h1>
+                <p>Manage your library activities in one place.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Library Admin</span>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h2>Dashboard Overview</h2>
+                    <p>Here's what's happening in your library today.</p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="dashboard-cards">
+
+                <div class="card card-blue">
+                    <div class="card-top">
+                        <span>Total Books</span>
+                        <div class="card-icon">📚</div>
+                    </div>
+                    <p id="totalBooks">0</p>
+                    <small>Books in library</small>
+                </div>
+
+                <div class="card card-purple">
+                    <div class="card-top">
+                        <span>Total Students</span>
+                        <div class="card-icon">🎓</div>
+                    </div>
+                    <p id="totalStudents">0</p>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="card card-orange">
+                    <div class="card-top">
+                        <span>Issued Books</span>
+                        <div class="card-icon">📖</div>
+                    </div>
+                    <p id="issuedBooks">0</p>
+                    <small>Currently borrowed</small>
+                </div>
+
+                <div class="card card-green">
+                    <div class="card-top">
+                        <span>Available Books</span>
+                        <div class="card-icon">✓</div>
+                    </div>
+                    <p id="availableBooks">0</p>
+                    <small>Ready to borrow</small>
+                </div>
+
+                <div class="card card-red">
+                    <div class="card-top">
+                        <span>Overdue Books</span>
+                        <div class="card-icon">⚠</div>
+                    </div>
+                    <p id="overdueBooks">0</p>
+                    <small>Past return date</small>
+                </div>
+
+            </div>
+
+            <div class="dashboard-welcome">
+                <div>
+                    <span class="eyebrow">LIBRARY MANAGEMENT</span>
+                    <h3>Your library, organized.</h3>
+                    <p>Manage books, students and borrowing records from one dashboard.</p>
+                </div>
+                <div class="welcome-icon">📚</div>
+            </div>
+
+<!-- DASHBOARD ANALYTICS -->
+
+<div class="analytics-grid">
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Books by Category</h3>
+                <p>Distribution of books in your library.</p>
+            </div>
+            <span class="panel-tag">CATEGORIES</span>
+        </div>
+
+        <div id="categoryAnalytics" class="category-analytics">
+            <p>Loading category data...</p>
+        </div>
+
+    </div>
+
+
+    <div class="panel analytics-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Recent Activity</h3>
+                <p>Latest book issue and return records.</p>
+            </div>
+            <span class="panel-tag">ACTIVITY</span>
+        </div>
+
+        <div id="recentActivities" class="recent-activities">
+            <p>Loading recent activities...</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+        </section>
+
+
+        <!-- BOOK MANAGEMENT -->
+        <section id="books" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COLLECTION</span>
+                    <h2>Book Management</h2>
+                    <p>Add, update and manage your library books.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Add / Update Book</h3>
+                    <span class="panel-tag">BOOK DETAILS</span>
+                </div>
+
+                <form class="book-form" id="bookForm">
+
+                    <div class="form-group">
+                        <label for="bookTitle">Book Title</label>
+                        <input type="text" id="bookTitle" placeholder="Enter book title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authorName">Author Name</label>
+                        <input type="text" id="authorName" placeholder="Enter author name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookId">Book ID</label>
+                        <input type="text" id="bookId" placeholder="Enter book ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">Select Category</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Science">Science</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="History">History</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="bookSubmitButton" onclick="addBook()">Add Book</button>
+
+                </form>
+
+            </div>
+
+            <div class="panel book-list">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Books List</h3>
+                        <p>View and manage all registered books.</p>
+                    </div>
+                    <span class="panel-tag">BOOKS</span>
+                </div>
+
+                <div class="table-controls">
+                    <input type="text" id="searchBook" placeholder="Search books..." onkeyup="searchBooks()">
+
+                    <select id="categoryFilter" onchange="filterBooks()">
+                        <option value="">All Categories</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Science">Science</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="History">History</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book ID</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT MANAGEMENT -->
+        <section id="students" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MEMBERS</span>
+                    <h2>Student Management</h2>
+                    <p>Manage student information and registrations.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Add / Update Student</h3>
+                    <span class="panel-tag">STUDENT DETAILS</span>
+                </div>
+
+                <form class="book-form" id="studentForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" placeholder="Enter student ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email</label>
+                        <input type="email" id="studentEmail" placeholder="Enter email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentDepartment">Department</label>
+                        <input type="text" id="studentDepartment" placeholder="Enter department">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="studentSubmitButton" onclick="addStudent()">Add Student</button>
+                        <button type="button" class="secondary-btn" onclick="cancelStudentEdit()">Cancel</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="panel book-list">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Students List</h3>
+                        <p>All registered library students.</p>
+                    </div>
+                    <span class="panel-tag">STUDENTS</span>
+                </div>
+
+                <div class="table-controls">
+                    <input type="text" id="searchStudent" placeholder="Search students..." onkeyup="searchStudents()">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOK ISSUE MANAGEMENT -->
+        <section id="borrowed" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">TRANSACTIONS</span>
+                    <h2>Book Issue Management</h2>
+                    <p>Issue books and track returns.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Issue a Book</h3>
+                    <span class="panel-tag">NEW ISSUE</span>
+                </div>
+
+                <form class="book-form" id="issueForm">
+
+                    <div class="form-group">
+                        <label for="issueStudentId">Student ID</label>
+                        <input type="text" id="issueStudentId" placeholder="Enter Student ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueBookId">Book ID</label>
+                        <input type="text" id="issueBookId" placeholder="Enter Book ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueDate">Issue Date</label>
+                        <input type="date" id="issueDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnDate">Return Date</label>
+                        <input type="date" id="returnDate">
+                    </div>
+
+                    <button type="button" onclick="issueBook()">Issue Book</button>
+
+                </form>
+
+            </div>
+
+            <div class="panel book-list">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Issued Books List</h3>
+                        <p>Track issued, returned and overdue books.</p>
+                    </div>
+                    <span class="panel-tag">ISSUE RECORDS</span>
+                </div>
+
+                <div class="table-controls">
+                    <input type="text" id="searchIssued" placeholder="Search by Student ID or Book ID..." onkeyup="searchIssuedBooks()">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Book ID</th>
+                                <th>Issue Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="issuedBookTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            Library Management System <span>•</span> Admin Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
