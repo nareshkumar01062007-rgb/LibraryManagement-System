@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://panuval-backend.onrender.com/api";
 let editingBookRow = null;
 
 async function addBook() {
